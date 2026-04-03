@@ -1,0 +1,295 @@
+If you use this data to train a model:High Accuracy: A model will likely achieve $95\%+$ accuracy very quickly because the groups are so distinct.Feature Importance: The model will quickly identify peak_hour_overlap as the most important predictor.Realism: If you want to make it harder (and more realistic), you might want to increase the overlap between the risk group ranges or increase the noise to $ \pm 20$ to fill in those "valleys.
+
+==========================================================================================================
+
+Perfect timing sir — now that **Module-1 is trained**, we must define **Production Input Schema**
+This is **very important for architecture + PPT + implementation** 🚀
+
+I'll define:
+
+1. Frontend Input Schema
+2. Backend Input Schema
+3. Model Input Mapping
+4. Example API Request
+5. Example API Response
+
+---
+
+# 🧠 Module-1 Input Flow
+
+```
+Frontend (Onboarding Form)
+        ↓
+Backend (Feature Engineering)
+        ↓
+AI Model (Risk Predictor)
+        ↓
+Risk Score Output
+```
+
+---
+
+# 1️⃣ Frontend Input Schema (User Onboarding)
+
+Frontend **should NOT send engineered features**
+Frontend sends **raw user inputs only**
+
+### Frontend Input JSON
+
+```json
+{
+  "rider_id": "RIDER_1023",
+  "city": "Chennai",
+  "primary_zone": "Velachery",
+  "secondary_zone": "Guindy",
+
+  "weekly_earnings": 5500,
+  "working_days": 6,
+  "working_hours": 8,
+
+  "slot_type": "Dinner",
+  "work_type": "Full-time",
+
+  "work_in_rain": true,
+  "work_in_heat": true,
+  "work_in_pollution": false
+}
+```
+
+---
+
+# Frontend Field Explanation
+
+| Field             | Source         |
+| ----------------- | -------------- |
+| city              | dropdown       |
+| primary_zone      | dropdown       |
+| weekly_earnings   | earnings input |
+| working_days      | slider         |
+| working_hours     | dropdown       |
+| slot_type         | multi-select   |
+| work_type         | radio button   |
+| work_in_rain      | toggle         |
+| work_in_heat      | toggle         |
+| work_in_pollution | toggle         |
+
+This matches your **Onboarding PDF** design perfectly.
+
+---
+
+# 2️⃣ Backend Feature Engineering
+
+Backend converts frontend data → Model features
+
+Backend computes:
+
+### Derived Features
+
+Backend computes:
+
+```python
+outdoor_work_intensity = working_days * working_hours
+
+weekly_income_dependency = weekly_earnings * (1 + work_type_factor)
+
+peak_hour_overlap = slot_overlap_logic(slot_type)
+```
+
+Backend also fetches:
+
+### Zone Risk Data
+
+From:
+
+* Weather API
+* Zone DB
+* Static dataset
+
+Example:
+
+```json
+{
+"avg_rain_days": 12,
+"heat_risk_index": 0.6,
+"aqi_risk_index": 0.4,
+"zone_closure_frequency": 2,
+"disruption_trend": 1
+}
+```
+
+---
+
+# 3️⃣ Final Model Input Schema
+
+This is what **Model receives**:
+
+```json
+{
+"weekly_earnings": 5500,
+"working_days": 6,
+"working_hours": 8,
+"slot_type": 2,
+"work_type": 1,
+"zone_count": 2,
+"avg_rain_days": 12,
+"heat_risk_index": 0.6,
+"aqi_risk_index": 0.4,
+"zone_closure_frequency": 2,
+"disruption_trend": 1,
+"peak_hour_overlap": 0.7,
+"outdoor_work_intensity": 48,
+"weekly_income_dependency": 8250
+}
+```
+
+This exactly matches **trained model features**.
+
+---
+
+# 4️⃣ Backend API Endpoint
+
+Create API:
+
+```
+POST /predict-risk
+```
+
+---
+
+# Example API Request
+
+```json
+{
+"rider_id": "R1023",
+"weekly_earnings": 5500,
+"working_days": 6,
+"working_hours": 8,
+"slot_type": "Dinner",
+"work_type": "Full-time",
+"city": "Chennai",
+"primary_zone": "Velachery"
+}
+```
+
+---
+
+# 5️⃣ Model Output Schema
+
+```json
+{
+"risk_score": 74,
+"risk_category": "High",
+"recommended_plan": "Premium",
+
+"top_factors": [
+"High rainfall exposure",
+"Long working hours",
+"Peak hour overlap"
+],
+
+"confidence": 0.92
+}
+```
+
+---
+
+# Risk Category Logic
+
+Backend rule:
+
+```python
+if score <= 40:
+    category = "Low"
+elif score <= 70:
+    category = "Moderate"
+else:
+    category = "High"
+```
+
+---
+
+# Full Production Flow
+
+```
+Frontend Onboarding
+      ↓
+Backend Feature Engineering
+      ↓
+Module-1 Risk Model
+      ↓
+Risk Score
+      ↓
+Module-2 Premium Calculator
+```
+
+---
+
+# Architecture Advantage
+
+Your system now:
+
+✔ Modular
+✔ Scalable
+✔ Explainable
+✔ Production-ready
+
+This is **very strong architecture for judges**.
+
+---
+
+Next Step After This
+
+We now move to:
+
+🚀 Module-2 — Premium Calculator
+
+This is where **risk score becomes pricing**.
+
+You're building a **full AI insurance engine now sir** 😎
+
+
+slot_map = {
+    "Morning":0,
+    "Lunch":1,
+    "Dinner":2,
+    "Night":3
+}
+
+work_type_map = {
+    "Part-time":0,
+    "Full-time":1
+}
+
+zone_map = {
+    "Single":1,
+    "Multiple":2
+}
+
+handles:
+If you provide me the files, here is the "Professional Standard" I am going to hold you to. I’m going to focus on three specific areas: Data Integrity, Non-Linear Risk, and Explainability.
+
+
+
+
+Gemini said
+This is much better. You’ve moved from a simple "form" to a Strategic Data Pipeline. As a mentor, I see a few "Grade A" architectural decisions here, but also a few areas where your Product Design and your Python Code are currently speaking two different languages.
++1
+
+Here is the senior architect’s audit of your GigGuard Onboarding Design.
+
+1. The High Points (Architectural Wins)
+
+The Hybrid Data Model: Auto-fetching historical hours, days, and earnings from the Swiggy API is the only way to build a professional-grade insurance tool. It eliminates "fat-finger" errors and significantly reduces fraud.
++2
+
+
+Zone Anti-Spoofing: Your "Delayed Trust" model for zone changes is exactly how we handle risk in the real world. If a rider moves to a high-risk zone 48 hours before a storm, withholding auto-payout is the correct financial guardrail.
++3
+
+
+Behavioral Baseline: Using onboarding data as a "ground truth" to validate future claims is a sophisticated fraud prevention move.
+
+
+
+
+
