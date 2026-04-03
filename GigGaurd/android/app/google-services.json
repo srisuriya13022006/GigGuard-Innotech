@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "991875166658",
+    "project_id": "giggaurd",
+    "storage_bucket": "giggaurd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991875166658:android:32b41126934bf86df9665b",
+        "android_client_info": {
+          "package_name": "com.example.frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAa1__VZdLw291-ERsjlFiTIEx8i7sGgfQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
