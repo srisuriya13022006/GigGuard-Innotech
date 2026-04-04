@@ -16,7 +16,7 @@ class _LoginPageState extends State<LoginPage> {
   bool _isLoading = false;
 
   // Change this to your local server IP for physical device testing
-  final String baseUrl = "http://localhost:3000/api";
+  final String baseUrl = "http://localhost:8080/api";
 
   Future<void> _sendOtp() async {
     setState(() => _isLoading = true);
